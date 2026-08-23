@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>هیرو سکشن - نشأت تفکر طراحی از علوم انسانی و مهندسی</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            humanities: '#0D9488', // Teal/Emerald Abstract
+                            dt: '#6366F1',         // Indigo Bridge / DT Core
+                            engineering: '#0891B2',// Cyan Structure
+                            product: '#10B981',    // Emerald Designed Product
+                            dark: '#0F172A',
+                            muted: '#64748B',
+                            lightBg: '#FAFAF9'
+                        }
+                    },
+                    fontFamily: {
+                        vazir: ['Vazirmatn', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Font: Vazirmatn -->
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background-color: #FAFAF9;
+            color: #0F172A;
+            overflow-x: hidden;
+        }
+
+        /* Subtle float animation */
+        @keyframes subtleFloat {
+            0%, 100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-6px) rotate(0.6deg);
+            }
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 0.2; transform: scale(1); }
+            50% { opacity: 0.35; transform: scale(1.04); }
+        }
+
+        @keyframes nodePulse {
+            0%, 100% { r: 5px; opacity: 0.8; }
+            50% { r: 7.5px; opacity: 1; }
+        }
+
+        .animate-subtle-float {
+            animation: subtleFloat 7s ease-in-out infinite;
+        }
+
+        .animate-pulse-glow {
+            animation: pulseGlow 6s ease-in-out infinite;
+        }
+
+        .node-animated {
+            animation: nodePulse 2.5s ease-in-out infinite;
+        }
+
+        .glass-minimal {
+            background: rgba(255, 255, 255, 0.82);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-[#FAFAF9] text-slate-900 flex flex-col justify-between selection:bg-indigo-100 selection:text-indigo-900">
+
+    <!-- Ambient Subtle Background Elements -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <div class="absolute top-[-10%] right-[-5%] w-[500px] h-[500px] bg-teal-100/30 rounded-full blur-3xl"></div>
+        <div class="absolute top-[30%] left-[-10%] w-[600px] h-[600px] bg-indigo-100/35 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-[-10%] left-[20%] w-[500px] h-[500px] bg-emerald-100/30 rounded-full blur-3xl"></div>
+    </div>
+
+    <header class="relative z-20 max-w-7xl mx-auto w-full px-6 py-6 flex items-center justify-between">
+        <!-- Logo -->
+        <a href="#" class="flex items-center gap-3 group">
+            <div class="w-10 h-10 rounded-2xl bg-slate-900 text-white flex items-center justify-center font-bold text-lg shadow-md transition-transform group-hover:scale-105">
+                <i data-lucide="layers" class="w-5 h-5 text-indigo-400"></i>
+            </div>
+            <div class="flex flex-col">
+                <span class="font-extrabold text-lg tracking-tight text-slate-900">استودیو <span class="text-indigo-600">هم‌افزا</span></span>
+                <span class="text-[11px] text-slate-500 font-medium -mt-1">سرچشمه تفکر طراحی از علوم انسانی و مهندسی</span>
+            </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600 bg-white/80 backdrop-blur-md px-6 py-2.5 rounded-full border border-slate-200/80 shadow-sm">
+            <a href="#origin" class="hover:text-indigo-600 transition-colors">سرچشمه تفکر طراحی</a>
+            <a href="#process" class="hover:text-indigo-600 transition-colors">فرآیند هم‌افزایی</a>
+            <a href="#product" class="hover:text-indigo-600 transition-colors">محصول خروجی</a>
+            <a href="#contact" class="hover:text-indigo-600 transition-colors">تماس با ما</a>
+        </nav>
+
+        <!-- CTA -->
+        <div>
+            <a href="#start" class="inline-flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-white font-medium text-sm px-5 py-2.5 rounded-full transition-all shadow-sm hover:shadow-md active:scale-95">
+                <span>سفارش طراحی محصول</span>
+                <i data-lucide="arrow-left" class="w-4 h-4 text-slate-400"></i>
+            </a>
+        </div>
+    </header>
+
+    <main class="relative z-10 max-w-7xl mx-auto w-full px-6 py-8 lg:py-16 my-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+            
+            <!-- RIGHT COLUMN (Text & Slogan) -->
+            <div class="lg:col-span-6 flex flex-col items-start text-right">
+                
+                <!-- Minimal Category Pill -->
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-200 shadow-sm text-xs font-semibold text-slate-700 mb-6">
+                    <span class="w-2 h-2 rounded-full bg-indigo-600 animate-pulse"></span>
+                    <span>پارادایم آفرینش محصول در کانون علوم انسانی و مهندسی</span>
+                </div>
+
+                <!-- Main Slogan / Headline -->
+                <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 leading-[1.35] tracking-tight mb-6">
+                    تولد <span class="text-indigo-600 underline decoration-indigo-200 underline-offset-8">تفکر طراحی</span>
+                    <br/>
+                    از پیوند <span class="text-teal-600">انتزاع علوم انسانی</span> و <span class="text-cyan-700">ساختار مهندسی</span>
+                </h1>
+
+                <!-- Sub-Slogan / Description -->
+                <p class="text-slate-600 text-base sm:text-lg font-normal leading-relaxed max-w-xl mb-8">
+                    تفکر طراحی یک فرآیند انتزاعیِ صرف یا یک قالب خشک مهندسی نیست؛ بلکه دقیقاً در **نقطه تلاقی بینش عمیق انسانی و نظم منطقی مهندسی** نشأت می‌گیرد. خروجی این پیوند، خلق **محصولی هوشمند، کاربرمحور و پایدار** است.
+                </p>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-wrap items-center gap-4 w-full sm:w-auto mb-8">
+                    <a href="#consultation" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm px-7 py-3.5 rounded-full transition-all shadow-lg shadow-indigo-600/20 active:scale-95">
+                        <span>خلق محصول سفارشی</span>
+                        <i data-lucide="sparkles" class="w-4 h-4"></i>
+                    </a>
+                    <a href="#learn-more" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-50 text-slate-700 font-medium text-sm px-7 py-3.5 rounded-full border border-slate-200 shadow-sm transition-all active:scale-95">
+                        <span>بررسی مدل مفهومی</span>
+                        <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400"></i>
+                    </a>
+                </div>
+
+                <!-- Interactive Pillars Bar -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-6 border-t border-slate-200/80 w-full">
+                    <div class="cursor-pointer hover:opacity-80 transition-opacity p-2 rounded-xl hover:bg-white/60" onclick="setActiveConcept('abstract')">
+                        <span class="block text-sm font-black text-teal-600">۱. انتزاعی</span>
+                        <span class="text-[11px] text-slate-500 mt-0.5 block">سرچشمه علوم انسانی</span>
+                    </div>
+                    <div class="cursor-pointer hover:opacity-80 transition-opacity p-2 rounded-xl hover:bg-white/60" onclick="setActiveConcept('structured')">
+                        <span class="block text-sm font-black text-cyan-700">۲. ساختارمند</span>
+                        <span class="text-[11px] text-slate-500 mt-0.5 block">سرچشمه علوم مهندسی</span>
+                    </div>
+                    <div class="cursor-pointer hover:opacity-80 transition-opacity p-2 rounded-xl hover:bg-white/60" onclick="setActiveConcept('dt')">
+                        <span class="block text-sm font-black text-indigo-600">۳. تفکر طراحی</span>
+                        <span class="text-[11px] text-slate-500 mt-0.5 block">موتور زاینده و سنتز</span>
+                    </div>
+                    <div class="cursor-pointer hover:opacity-80 transition-opacity p-2 rounded-xl hover:bg-white/60" onclick="setActiveConcept('product')">
+                        <span class="block text-sm font-black text-emerald-600">۴. محصول نهایی</span>
+                        <span class="text-[11px] text-slate-500 mt-0.5 block">خروجی طراحی‌شده</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- LEFT COLUMN (Interactive Synthesis Diagram) -->
+            <div class="lg:col-span-6 flex justify-center items-center relative">
+                
+                <!-- Ambient Glow Layer -->
+                <div class="absolute w-80 h-80 sm:w-96 sm:h-96 bg-indigo-100/50 rounded-full blur-3xl animate-pulse-glow"></div>
+
+                <!-- Main Floating Canvas Card -->
+                <div class="relative w-full max-w-xl rounded-3xl bg-white/75 backdrop-blur-xl border border-white/90 shadow-2xl shadow-slate-200/60 p-6 flex flex-col justify-between animate-subtle-float">
+                    
+                    <!-- Top Header -->
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                        <div class="flex items-center gap-2">
+                            <span class="flex h-2.5 w-2.5 rounded-full bg-indigo-600"></span>
+                            <span class="text-xs font-bold text-slate-800 tracking-wider">مدل زایش تفکر طراحی و خلق محصول</span>
+                        </div>
+                        <span class="text-[10px] font-mono font-medium px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100">SOURCES ➔ DT ➔ PRODUCT</span>
+                    </div>
+
+                    <!-- Center SVG Model -->
+                    <div class="relative my-auto flex items-center justify-center py-2">
+                        
+                        <svg class="w-full h-80 overflow-visible" viewBox="0 0 500 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            
+                            <defs>
+                                <!-- Gradients -->
+                                <linearGradient id="grad-humanities-to-dt" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#0D9488" />
+                                    <stop offset="100%" stop-color="#6366F1" />
+                                </linearGradient>
+
+                                <linearGradient id="grad-engineering-to-dt" x1="0%" y1="100%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#0891B2" />
+                                    <stop offset="100%" stop-color="#6366F1" />
+                                </linearGradient>
+
+                                <linearGradient id="grad-dt-to-product" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#6366F1" />
+                                    <stop offset="100%" stop-color="#10B981" />
+                                </linearGradient>
+
+                                <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+                                    <feGaussianBlur stdDeviation="3" result="blur" />
+                                    <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                                </filter>
+                            </defs>
+
+                            <!-- ================= 1. SOURCE A: HUMANITIES (Top-Right / Abstract) ================= -->
+                            <g class="cursor-pointer group" onclick="setActiveConcept('abstract')">
+                                <!-- Abstract Head Profile -->
+                                <path d="M 50,110 C 50,90 60,75 50,60 C 45,50 35,45 40,30 C 45,20 60,15 75,20 C 90,25 95,40 90,55 C 85,65 75,75 72,90 C 70,105 80,115 85,125" 
+                                      stroke="#0D9488" stroke-width="2.5" stroke-linecap="round" fill="none" class="transition-all duration-300 group-hover:stroke-teal-500" />
+                                
+                                <!-- Fluid Swirls inside Mind -->
+                                <path d="M 55,45 C 65,35 80,45 70,55 C 60,65 50,50 62,40" 
+                                      stroke="#0D9488" stroke-width="1.8" stroke-dasharray="3 2" fill="none" opacity="0.8" />
+
+                                <circle cx="65" cy="50" r="4" fill="#0D9488" />
+                                <text x="65" y="145" text-anchor="middle" fill="#0D9488" font-size="10.5" font-weight="bold" font-family="Vazirmatn">ذهنیت انتزاعی (علوم انسانی)</text>
+                            </g>
+
+                            <!-- ================= 2. SOURCE B: ENGINEERING (Bottom-Right / Structured) ================= -->
+                            <g class="cursor-pointer group" onclick="setActiveConcept('structured')">
+                                <!-- Isometric Lattice Network -->
+                                <g stroke="#0891B2" stroke-width="2" opacity="0.85" stroke-linejoin="round">
+                                    <line x1="30" y1="220" x2="60" y2="200" />
+                                    <line x1="60" y1="200" x2="90" y2="220" />
+                                    <line x1="90" y1="220" x2="60" y2="240" />
+                                    <line x1="60" y1="240" x2="30" y2="220" />
+
+                                    <line x1="30" y1="220" x2="30" y2="255" />
+                                    <line x1="60" y1="240" x2="60" y2="275" />
+                                    <line x1="90" y1="220" x2="90" y2="255" />
+
+                                    <line x1="30" y1="255" x2="60" y2="275" />
+                                    <line x1="60" y1="275" x2="90" y2="255" />
+                                </g>
+
+                                <!-- Nodes -->
+                                <circle cx="30" cy="220" r="4" fill="#0891B2" />
+                                <circle cx="60" cy="200" r="4" fill="#0891B2" />
+                                <circle cx="90" cy="220" r="4" fill="#0891B2" />
+                                <circle cx="60" cy="240" r="5" fill="#0891B2" class="node-animated" />
+                                <circle cx="60" cy="275" r="4" fill="#0891B2" />
+
+                                <text x="60" y="295" text-anchor="middle" fill="#0891B2" font-size="10.5" font-weight="bold" font-family="Vazirmatn">ذهنیت ساختارمند (علوم مهندسی)</text>
+                            </g>
+
+                            <!-- ================= 3. FLOW PATHS TO DT HUB ================= -->
+                            <!-- Path 1: Humanities -> DT Core -->
+                            <path id="flow-humanities" d="M 85,85 C 130,85 170,130 215,145" 
+                                  stroke="url(#grad-humanities-to-dt)" stroke-width="2.5" fill="none" stroke-linecap="round" />
+
+                            <!-- Path 2: Engineering -> DT Core -->
+                            <path id="flow-engineering" d="M 85,230 C 130,230 170,185 215,170" 
+                                  stroke="url(#grad-engineering-to-dt)" stroke-width="2.5" fill="none" stroke-linecap="round" />
+
+                            <!-- ================= 4. CENTRAL HUB: DESIGN THINKING ================= -->
+                            <g class="cursor-pointer group" onclick="setActiveConcept('dt')">
+                                <!-- Glowing Outer Ring -->
+                                <circle cx="250" cy="160" r="38" fill="#EEF2FF" stroke="#6366F1" stroke-width="2" stroke-dasharray="4 3" class="animate-spin" style="animation-duration: 20s;" />
+                                <circle cx="250" cy="160" r="28" fill="#6366F1" opacity="0.1" />
+
+                                <!-- Infinity / Synthesis Loop -->
+                                <path d="M 238,160 C 238,152 244,148 250,160 C 256,172 262,168 262,160 C 262,152 256,148 250,160 C 244,172 238,168 238,160 Z" 
+                                      stroke="#6366F1" stroke-width="3" fill="none" stroke-linejoin="round" />
+
+                                <circle cx="250" cy="160" r="6" fill="#6366F1" class="node-animated" />
+
+                                <text x="250" y="215" text-anchor="middle" fill="#4F46E5" font-size="11.5" font-weight="black" font-family="Vazirmatn">تفکر طراحی (Design Thinking)</text>
+                                <text x="250" y="230" text-anchor="middle" fill="#64748B" font-size="9" font-family="Vazirmatn">کانون هم‌افزایی و ترکیب</text>
+                            </g>
+
+                            <!-- ================= 5. FLOW PATH FROM DT TO PRODUCT ================= -->
+                            <!-- Path 3: DT Core -> Designed Product -->
+                            <path id="flow-product" d="M 288,160 C 330,160 370,160 410,160" 
+                                  stroke="url(#grad-dt-to-product)" stroke-width="3" fill="none" stroke-linecap="round" />
+
+                            <path d="M 402,154 L 412,160 L 402,166" stroke="#10B981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+
+                            <!-- ================= 6. OUTPUT: DESIGNED PRODUCT ================= -->
+                            <g class="cursor-pointer group" onclick="setActiveConcept('product')">
+                                <!-- Product Card / Cube Box Container -->
+                                <rect x="420" y="125" width="70" height="70" rx="18" fill="#ECFDF5" stroke="#10B981" stroke-width="2" class="transition-transform group-hover:scale-105" />
+                                
+                                <!-- Product Symbol (Sparkle / Star Diamond) -->
+                                <path d="M 455,143 L 458,154 L 469,157 L 458,160 L 455,171 L 452,160 L 441,157 L 452,154 Z" fill="#10B981" />
+                                <circle cx="455" cy="157" r="2" fill="#FFFFFF" />
+
+                                <text x="455" y="215" text-anchor="middle" fill="#059669" font-size="11" font-weight="black" font-family="Vazirmatn">محصول طراحی‌شده</text>
+                                <text x="455" y="230" text-anchor="middle" fill="#047857" font-size="9" font-family="Vazirmatn">(خروجی کاربردی و هوشمند)</text>
+                            </g>
+
+                            <!-- ================= 7. ANIMATED PULSES (BALLS) ================= -->
+                            
+                            <!-- Pulse 1: Humanities -> DT Hub -->
+                            <circle r="4" fill="#0D9488" filter="url(#glow)">
+                                <animateMotion path="M 85,85 C 130,85 170,130 215,145" dur="3s" repeatCount="indefinite" />
+                            </circle>
+                            <circle r="2.5" fill="#5EEAD4" opacity="0.8">
+                                <animateMotion path="M 85,85 C 130,85 170,130 215,145" dur="3s" begin="0.8s" repeatCount="indefinite" />
+                            </circle>
+
+                            <!-- Pulse 2: Engineering -> DT Hub -->
+                            <circle r="4" fill="#0891B2" filter="url(#glow)">
+                                <animateMotion path="M 85,230 C 130,230 170,185 215,170" dur="3s" begin="0.4s" repeatCount="indefinite" />
+                            </circle>
+                            <circle r="2.5" fill="#67E8F9" opacity="0.8">
+                                <animateMotion path="M 85,230 C 130,230 170,185 215,170" dur="3s" begin="1.2s" repeatCount="indefinite" />
+                            </circle>
+
+                            <!-- Pulse 3: DT Hub -> Designed Product Output -->
+                            <circle r="5" fill="#6366F1" filter="url(#glow)">
+                                <animateMotion path="M 288,160 C 330,160 370,160 410,160" dur="2.2s" begin="1.2s" repeatCount="indefinite" />
+                            </circle>
+                            <circle r="3" fill="#10B981">
+                                <animateMotion path="M 288,160 C 330,160 370,160 410,160" dur="2.2s" begin="1.9s" repeatCount="indefinite" />
+                            </circle>
+
+                        </svg>
+
+                    </div>
+
+                    <!-- Interactive Concept Box -->
+                    <div id="concept-description" class="bg-white/90 rounded-2xl p-4 border border-slate-200/90 text-xs text-slate-600 shadow-sm transition-all duration-300 mt-2">
+                        <div class="font-bold text-slate-800 mb-1 flex items-center justify-between">
+                            <span id="concept-title" class="text-indigo-700 font-extrabold flex items-center gap-1.5 text-sm">
+                                <span class="w-2.5 h-2.5 rounded-full bg-indigo-600"></span>
+                                چرخه زایش تفکر طراحی و خلق محصول
+                            </span>
+                            <span class="text-[10px] text-slate-400 font-normal">جهت مشاهده جزئیات روی بخش‌ها کلیک کنید</span>
+                        </div>
+                        <p id="concept-body" class="text-[11.5px] leading-relaxed text-slate-500">
+                            تفکر طراحی حاصل پیوند دو سرچشمه اصلی است: **درک عمیق و انتزاعی علوم انسانی** در کنار **نظم و ساختار منطقی علوم مهندسی**. ترکیب این دو خرد در موتور تفکر طراحی، به تولید یک **محصول طراحی‌شده نوآورانه و انسان‌محور** می‌انجامد.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Minimal Footer Bar -->
+    <footer class="relative z-10 border-t border-slate-200/60 bg-white/50 py-4 px-6 text-center text-xs text-slate-500">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
+            <span>© ۲۰۲۶ استودیو هم‌افزا — سرچشمه تفکر طراحی در پیوند علوم انسانی و مهندسی</span>
+            <div class="flex items-center gap-4 text-slate-400">
+                <span class="hover:text-slate-600 transition-colors">۱. علوم انسانی</span>
+                <span>•</span>
+                <span class="hover:text-slate-600 transition-colors">۲. علوم مهندسی</span>
+                <span>•</span>
+                <span class="hover:text-slate-600 transition-colors">۳. تفکر طراحی</span>
+                <span>•</span>
+                <span class="hover:text-slate-600 transition-colors">۴. محصول نهایی</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Concept detail descriptions
+        const conceptData = {
+            abstract: {
+                title: "۱. ذهنیت انتزاعی (علوم انسانی)",
+                body: "ریشه اول تفکر طراحی؛ شامل درک عمیق رفتار انسان، نیازهای شناختی، احساسات، فرهنگ و تحلیل پدیده‌های پیچیده و کیفیت‌محور جامعه.",
+                color: "text-teal-700"
+            },
+            structured: {
+                title: "۲. ذهنیت ساختارمند (علوم مهندسی)",
+                body: "ریشه دوم تفکر طراحی؛ شامل تفکر الگوریتمی، معماری دقیق، منطق سیستماتیک، اندازه‌گیری، پایداری و تبدیل ایده‌ها به سازه‌های واقعی.",
+                color: "text-cyan-700"
+            },
+            dt: {
+                title: "۳. کانون تفکر طراحی (Design Thinking)",
+                body: "موتور زاینده و سنتزکننده؛ جایی که ذهنیت انتزاعی علوم انسانی و ساختار مهندسی با هم ترکیب شده و متدولوژی تفکر طراحی را متولد می‌سازند.",
+                color: "text-indigo-700"
+            },
+            product: {
+                title: "۴. محصول طراحی‌شده (Designed Product)",
+                body: "خروجی ملموس و نهایی تفکر طراحی؛ محصولی هوشمند، کاربرپسند، کارآمد و مهندسی‌شده که دغدغه‌های واقعی انسان را حل می‌کند.",
+                color: "text-emerald-700"
+            }
+        };
+
+        function setActiveConcept(key) {
+            const data = conceptData[key];
+            if (!data) return;
+
+            const titleEl = document.getElementById('concept-title');
+            const bodyEl = document.getElementById('concept-body');
+            const boxEl = document.getElementById('concept-description');
+
+            // Fade animation transition
+            boxEl.style.opacity = '0.5';
+            setTimeout(() => {
+                titleEl.className = `font-extrabold flex items-center gap-1.5 text-sm ${data.color}`;
+                titleEl.innerHTML = `<span class="w-2.5 h-2.5 rounded-full bg-current"></span> ${data.title}`;
+                bodyEl.innerHTML = data.body;
+                boxEl.style.opacity = '1';
+            }, 150);
+        }
+    </script>
+</body>
+</html>
